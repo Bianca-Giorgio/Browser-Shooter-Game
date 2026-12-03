@@ -1,0 +1,380 @@
+html,body{
+    padding: 0px;
+    margin: 0px;
+    background-color: #ddd;
+}
+/*
+Centro orizzontalmente e verticalmento tutto il contenuto del body (usato in fase di login o register)
+*/
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-y: auto;
+}
+/*
+Dispongo gli elmenti del div (con class="form") in modo verticale
+*/
+body .form{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+.form>.titolo{
+    text-align: center;
+}
+/*
+Imposto una dimensione fissa del form sennò quando cambia il titolo dell'operazione essendo contenuto in un contenitore flex
+cambierà la sua dimensione in termina di larghezza
+*/
+.form form{
+    display: flex;
+    flex-direction: column;
+    width: 317px;
+    gap: 15px;
+}
+.form>#operation{
+    color: #800080 ;
+    text-align: center;
+    cursor: pointer;
+}
+form>*{
+    height: 30px;
+}
+form>.username, form>.password{
+    padding-left: 5px;
+    outline: none;
+}
+form>.submit{
+    border-radius: 20px;
+    background-color: blue;
+    border: 1px solid #000;
+    color: #fff;
+}
+/*
+Specifico un contenitore grid che ha 3 righe
+*/
+div.container{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr 10fr 1fr;
+    grid-template-areas:
+        "menu_top"
+        "game"
+        "menu_bottom";
+    padding: 0px 20px;
+}
+/*
+Definisco una larghezza massima per il container che contiene i campi di input per la ricerca della partita, per visualizzare
+le partite create e per creare nuove partite
+*/
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+} 
+.create_game{
+    gap: 10px;
+}
+div.container>.container_search , div.container>.create_game{
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+div.container>.container_search>*, div.container>.create_game>*{
+    margin: 3px;
+    margin-left: 10px;
+    min-height: 30px;
+}
+.container_search .game, .create_game .name_game{
+    padding: 5px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+.container_search .game{
+    width: 100%;
+    margin-bottom: 25px;
+}
+.create_game .name_game{
+    flex: 2;
+    font-size: 16px;
+}
+.create_game .name_game:focus{
+    outline: none;
+    border-color: #007bff;
+}
+.new_game{
+    background-color: #28a745;
+    border: none;
+    color: #f8f9fa;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.new_game:hover{
+    background-color: #218838;
+}
+/*
+Specifico che se il contenuto esce dal contenitore si attiva la barra di scroll
+*/
+.container_games{
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/*
+Contenitore che contiene gli stati in cui si può trovare una partita
+*/
+div.categories_game{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+/*
+Stile applicato a tutte le categorie
+*/
+div.categories_game > *{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    padding: 0px 16px;
+    cursor: pointer;
+}
+.game_wait{
+    border-radius: 10px 0px 0px 10px;
+}
+.game_start{
+    border-radius: 0px;
+}
+.game_finish{
+    border-radius: 0px 10px 10px 0px;
+}
+div.categories_game p{
+    margin: 10px 0px;
+}
+
+div.categories_game > *:hover{
+    background-color: #f2f2f2;
+    color: #007bff;
+}
+/*
+Stile applicato all'elemento categoria selezionato 
+*/
+.categories_game > div.active{
+    background-color: #007bff;
+    color: #fff;
+}
+/*
+Disegno un cerchio che rappresenta lo stato in cui si trovano le partite 
+*/
+.circle{
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+/*
+Definisco un contenitore grid con 2 colonne che contiene il nome della partita, il risultato o le azioni di un utente, 
+partecipare o annullare la partecipazione
+*/
+.grid_table{
+    margin: 2px 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: auto;
+}
+/*
+Definisco quelle che sono le celle di intestazione della mia tabella, che sarà sempre visbile anche quando si scrolla 
+*/
+.header{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #e6e9f0;
+    font-weight: bold;
+    padding: 12px;
+    border-bottom: 1px solid #d0d3da;
+    color: #333;
+    border-right: 2px solid #eee;
+}
+.cell{
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    word-break: break-word;
+    font-size: 15px;
+    border-right: 2px solid #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/*
+Mi serve un contenitore per le mie celle così da poter fare riferimento a esse tramite javascript, però ogni elemento
+appartiene a una colonna quindi quello che succede e che avrei 2 record nella prima riga, per questo uso contents, per far si
+che i suoi elementi figli siano figli dell'elemento con class= "grid_table"
+*/
+.record{
+    display: contents; 
+}
+.record:nth-child(even) .cell{
+    background-color: #fafafa;
+}
+.record:nth-child(odd) .cell {
+    background-color: #fff;
+}
+
+.numP{
+    display: inline-block;
+    padding: 3px;
+}
+/*
+Definisco un contenitore grid che contiene quelli che sono i bottoni per muovere il personaggio e l'arma 
+*/
+.command_player, .command_weapon{
+    position: absolute;
+    display: grid;
+    grid-template-columns: 30px 30px 30px;
+    grid-template-rows: 30px 30px 30px;
+    grid-template-areas:
+      " . command_top . "
+      " command_left . command_right"
+      " . command_bottom . ";
+    gap: 5px;
+    z-index: 1000;
+}
+.command_player>* , .command_weapon>*{
+    font-size: 30px;
+}
+.action {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 5px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    margin-left: 5px;
+}
+
+.action.enter {
+    background-color: #00ff66;
+    color: #000;
+}
+
+.action.enter:hover {
+    background-color: #00cc55;
+}
+
+.action.cancel {
+    background-color: #ff2e2e;
+    color: #fff;
+}
+
+.action.cancel:hover {
+    background-color: #cc0000;
+}
+.command_top{
+    grid-area: command_top;
+}
+.command_bottom{
+    grid-area: command_bottom;
+}
+.command_left{
+    grid-area: command_left;
+}
+.command_right{
+    grid-area: command_right;
+}
+/*
+Rappresenta il bottone per generare il proiettile
+*/
+.shoot_button{
+    font-size: 30px;
+    height: 30px;
+    z-index: 10000;
+    outline: none;
+    position: absolute;
+}
+button.square{
+    border: 2px solid black;
+    display: inline-block;
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+}
+/*
+Regole css nel caso in cui il dispositivo ha uno schermo con una larghezza di almeno 800 px
+*/
+@media screen and (min-width: 800px) {
+    .square{
+        display: none;
+    }
+    div.container>.container_search>*, div.container>.create_game>*{
+        margin-left: 20px;
+    }
+    .container_search>button, .create_game>button{
+        flex: 1;
+        margin-right: 20px;
+    }
+    div.categories_game > *{
+        padding: 8px 20px;
+    }
+    div.categories_game p{
+        margin: 20px 0px;
+    }
+    .container_search .game, .create_game .name_game{
+        padding: 10px 15px;
+    }
+    div.container {
+        grid-template-rows: 1fr 8fr 1fr;
+    }
+}
+.green {
+    background-color: #4CAF50;
+}
+
+.yellow {
+    background-color: #FFC107;
+}
+
+.red {
+    background-color: #F44336;
+}
+
+.hidden{
+    display: none;
+}
+.new_game:hover {
+    background-color: #218838;
+}
+/*
+Visualizzazione del messaggio di errore
+*/
+.error{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 300px;
+    background-color: red;
+    padding: 10px 5px;
+    color: white;
+    text-align: center;
+}

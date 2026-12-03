@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gioco sparatoria</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+</head>
+<body>
+    <div class="form">
+        <h1 class="titolo">Accedi all'account</h1>
+        <form>
+            <input readonly hidden value="login" id="operationAuth">
+            <input type="text" name="username" class="username" placeholder="Username"/>
+            <input type="password" name="password" class="password" placeholder="Password"/>
+            <button type="submit" class="submit">Login</button>
+        </form>
+        <a id="operation">Non hai un account? Registrati</a>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
